@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Focus Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="timer-card">
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="time-area">
+            <div class="time-group">
+                <div class="unit-group">
+                    <span class="label">MIN</span>
+                    <input type="number" id="minIn" class="input-box time-display-style" value="25" min="0" max="999">
+                    <div id="minText" class="display-text time-display-style hidden">25</div>
+                </div>
+
+                <div class="separator">:</div>
+
+                <div class="unit-group">
+                    <span class="label">SEC</span>
+                    <input type="number" id="secIn" class="input-box time-display-style" value="00" min="0" max="59">
+                    <div id="secText" class="display-text time-display-style hidden">00</div>
+                </div>
+            </div>
+
+            <div class="side-buttons">
+                <button class="adjust-btn" onclick="adjustTime(30)">+</button>
+                <button class="adjust-btn" onclick="adjustTime(-30)">-</button>
+            </div>
+        </div>
+
+        <div class="presets" id="presetsRow">
+            <button class="preset-pill" onclick="setPreset(5)">Short (5m)</button>
+            <button class="preset-pill" onclick="setPreset(25)">Focus (25m)</button>
+            <button class="preset-pill" onclick="setPreset(60)">Long (1h)</button>
+        </div>
+
+        <div class="controls">
+            <button class="btn-main" id="startBtn">Start</button>
+            <button class="btn-main" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="footer">
+            <span>Alert sound:</span>
+            <select id="soundSelect">
+                <option value="bell">🔔 Bell</option>
+                <option value="digital">📟 Digital</option>
+                <option value="alarm">🚨 Alarm</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="finishModal">
+        <div class="modal-content">
+            <div class="modal-title">Time's Up!</div>
+            <div class="modal-msg">Focus session complete.</div>
+            <button class="btn-close" onclick="closeModal()">Stop Alarm</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
