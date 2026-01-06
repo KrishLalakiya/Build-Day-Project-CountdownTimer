@@ -127,7 +127,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-left: 20px;
+    margin-top: 36px;
+    margin-left: 30px;
     padding-bottom: 10px;
 }
 
